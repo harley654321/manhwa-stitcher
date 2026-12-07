@@ -59,8 +59,10 @@ def fetch_latest(repo: str) -> dict | None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     src = ap.add_mutually_exclusive_group(required=True)
-    src.add_argument("--url", help="URL de la pagina del capitulo")
+    src.add_argument("--url", action="append",
+                     help="URL del capitulo. Repite --url para varios (lote)")
     src.add_argument("--urls", help="URLs de imagenes separadas por coma o salto de linea")
+    src.add_argument("--file", help="Archivo con una URL de capitulo por linea")
     ap.add_argument("--title", default="")
     ap.add_argument("--repo", default=os.environ.get("STITCH_REPO", DEFAULT_REPO))
     ap.add_argument("--expiry", default="72h", choices=["1h", "12h", "24h", "72h"])
@@ -75,8 +77,14 @@ def main() -> int:
         return 2
 
     tag = make_tag()
+    if args.url:
+        objetivo = "\n".join(args.url)
+    elif args.file:
+        objetivo = "\n".join(l.strip() for l in open(args.file) if l.strip())
+    else:
+        objetivo = args.urls
     inputs = {
-        "urls": args.url or args.urls,
+        "urls": objetivo,
         "title": args.title,
         "expiry": args.expiry,
         "include_zip": "0" if args.no_zip else "1",
@@ -95,16 +103,20 @@ def main() -> int:
         res = fetch_latest(args.repo)
         if res and res.get("tag") == tag:
             print(f"\n\nLISTO en {time.time() - started:.0f}s")
-            if res.get("status") == "ok":
-                print(f"paginas: {res['pages']}  medidas: {res['width']}x{res['height']}  {res['mb']} MB")
-                print(f"ENLACE: {res['downloads']['primary']}")
-                for m in res["downloads"].get("mirrors", []):
-                    print(f"espejo: {m}")
-                if res.get("zip_originals"):
-                    print(f"zip originales: {res['zip_originals']}")
-                print(f"tiempos: {json.dumps(res['timing'], ensure_ascii=False)}")
-            else:
-                print(f"estado: {res.get('status')} · {res.get('error')}")
+            caps = res.get("chapters") or [res]
+            for c in caps:
+                if c.get("status") == "ok":
+                    print(f"\nOK  {c['title']}  {c['pages']}p  {c['width']}x{c['height']}  {c['mb']} MB")
+                    print(f"    {c['downloads']['primary']}")
+                    for m in c["downloads"].get("mirrors", []):
+                        print(f"    espejo: {m}")
+                    if c.get("zip_originals"):
+                        print(f"    zip: {c['zip_originals']}")
+                else:
+                    print(f"\nXX  {c.get('title')}  -> {c.get('error') or c.get('status')}")
+            if "chapters" in res:
+                print(f"\n{res.get('ok')}/{res.get('total')} correctos · "
+                      f"motor {res.get('engine_total_s')} s")
             print("\nJSON completo:")
             print(json.dumps(res, indent=2, ensure_ascii=False))
             return 0 if res.get("status") == "ok" else 1

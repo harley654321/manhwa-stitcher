@@ -289,44 +289,41 @@ def publish(files: list[Path], title: str, expiry: str) -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# principal
+# un capitulo
 # --------------------------------------------------------------------------- #
-def main() -> int:
-    cfg = load_input()
-    raw = cfg.get("urls", "")
-    urls = raw if isinstance(raw, list) else parse_urls(str(raw))
-    urls = [str(u).strip() for u in urls if str(u).strip()]
-    title = re.sub(r"[^A-Za-z0-9._-]+", "_", str(cfg.get("title") or "chapter")).strip("_") or "chapter"
-    expiry = str(cfg.get("expiry") or "72h")
-    include_zip = str(cfg.get("include_zip", "1"))
-    out_dir = Path(os.environ.get("OUT_DIR", "out"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    result_path = out_dir / "result.json"
+def auto_title(url: str, idx: int = 0, total: int = 1, base: str = "") -> str:
+    """Nombre legible sacado de la URL del capitulo."""
+    m = re.search(r"/(?:series|manga|comic|manhwa)/([^/?#]+)(?:/(chapter[^/?#]*))?", url)
+    if m:
+        name = f"{m.group(1)}__{m.group(2) or 'all'}"
+    else:
+        name = base or f"capitulo_{idx}"
+    if total > 1 and base:
+        name = f"{base}_{idx:02d}"
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", name).strip("_")[:120] or f"capitulo_{idx}"
 
-    def fail(msg: str) -> int:
-        log(f"ERROR: {msg}")
-        result_path.write_text(json.dumps({"status": "error", "error": msg,
-                                           "title": title}, indent=2, ensure_ascii=False))
-        return 1
 
-    if not urls:
-        return fail("URLS vacio")
+def process_chapter(urls: list[str], title: str, expiry: str,
+                    include_zip: str, out_dir: Path) -> dict:
+    """Descarga, une y publica UN capitulo. urls = pagina o lista de imagenes."""
+    if isinstance(urls, str):
+        urls = [urls]
+    t_ch = time.time()
+    timing: dict[str, float] = {"extract_s": 0.0}
+    log(f"== capitulo: {title}")
 
     # modo pagina -> extraer con navegador real
     if len(urls) == 1 and not IMG_EXT.search(urls[0].split("?")[0]):
-        log(f"modo pagina: {urls[0]}")
         t = time.time()
         sys.path.insert(0, str(Path(__file__).parent))
         from extract_pages import extract  # noqa: PLC0415
         urls = extract(urls[0])
-        TIMING["extract_s"] = round(time.time() - t, 1)
+        timing["extract_s"] = round(time.time() - t, 1)
         log(f"extraidas {len(urls)} paginas")
-    else:
-        TIMING["extract_s"] = 0.0
     if not urls:
-        return fail("no se encontro ninguna imagen")
+        return {"status": "error", "title": title, "error": "no se encontro ninguna imagen"}
 
-    # orden por numero de pagina (estable); las que no lo traen conservan su posicion
+    # orden por numero de pagina (estable)
     indexed = sorted(enumerate(urls),
                      key=lambda p: (page_index(p[1], p[0] + 1) or (p[0] + 1), p[0]))
     urls = [u for _, u in indexed]
@@ -335,7 +332,7 @@ def main() -> int:
     t = time.time()
     s = session()
     blobs, details, excluded = [], [], []
-    for i, u in enumerate(urls, 1):
+    for u in urls:
         blob = download(s, u)
         m = probe(blob)
         if m["width"] < MIN_SIDE or m["height"] < MIN_SIDE:
@@ -347,27 +344,26 @@ def main() -> int:
                         "sha256": hashlib.sha256(blob).hexdigest()[:16]})
         blobs.append(blob)
         log(f"  {len(details)} {len(blob) // 1024} KB  {m['width']}x{m['height']}  {m['format']}")
-    TIMING["download_s"] = round(time.time() - t, 1)
+    timing["download_s"] = round(time.time() - t, 1)
     if not blobs:
-        return fail("todas las imagenes fueron descartadas")
+        return {"status": "error", "title": title, "error": "todas las imagenes fueron descartadas"}
 
     # integridad de la numeracion
     nums = [page_index(d["url"], 0) for d in details]
     numbered = [n for n in nums if n]
-    gaps = []
-    if len(numbered) == len(details) and numbered:
+    gaps: list[int] = []
+    if numbered and len(numbered) == len(details):
         esperado = list(range(1, len(numbered) + 1))
         if sorted(numbered) != esperado:
             gaps = sorted(set(esperado) - set(numbered))
             log(f"AVISO: numeracion incompleta, faltan {gaps}")
-    widths = Counter(d["width"] for d in details)
-    log(f"anchos: {dict(widths)}")
+    log(f"anchos: {dict(Counter(d['width'] for d in details))}")
 
     # union
     t = time.time()
     full = out_dir / f"{title}_FULL.png"
     geo = stitch(blobs, full)
-    TIMING["stitch_s"] = round(time.time() - t, 1)
+    timing["stitch_s"] = round(time.time() - t, 1)
     log(f"unida: {geo['width']}x{geo['height']}  {full.stat().st_size / 1048576:.1f} MB")
 
     # zip de originales (bytes exactos del CDN, sin recompresion)
@@ -384,9 +380,9 @@ def main() -> int:
     links = publish(files, title, expiry)
     zip_url = links["hosts"].get("github:" + files[1].name) if len(files) > 1 else None
     links["mirrors"] = [u for u in links["mirrors"] if u != zip_url]
-    TIMING["total_s"] = round(time.time() - T0, 1)
+    timing["total_s"] = round(time.time() - t_ch, 1)
 
-    result = {
+    return {
         "status": "ok" if links["primary"] else "upload_failed",
         "title": title,
         "source": urls[0],
@@ -401,17 +397,71 @@ def main() -> int:
         "missing_pages": gaps,
         "excluded_non_pages": excluded,
         "downloads": links,
-        "zip_originals": links["hosts"].get("github:" + files[1].name) if len(files) > 1 else None,
-        "timing": TIMING,
+        "zip_originals": zip_url,
+        "timing": timing,
         "pages_detail": details,
     }
-    result_path.write_text(json.dumps(result, indent=2, ensure_ascii=False))
-    log(f"LISTO -> {links['primary']}")
-    print("\n=== RESULT JSON ===")
-    print(json.dumps({k: result[k] for k in ("status", "title", "pages", "width", "height",
-                                             "mb", "downloads", "zip_originals", "timing")},
-                     indent=2, ensure_ascii=False))
-    return 0 if links["primary"] else 1
+
+
+# --------------------------------------------------------------------------- #
+# principal
+# --------------------------------------------------------------------------- #
+def main() -> int:
+    cfg = load_input()
+    raw = cfg.get("urls", "")
+    items = raw if isinstance(raw, list) else parse_urls(str(raw))
+    items = [str(u).strip() for u in items if str(u).strip()]
+    base = re.sub(r"[^A-Za-z0-9._-]+", "_", str(cfg.get("title") or "")).strip("_")
+    expiry = str(cfg.get("expiry") or "72h")
+    include_zip = str(cfg.get("include_zip", "1"))
+    out_dir = Path(os.environ.get("OUT_DIR", "out"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    result_path = out_dir / "result.json"
+
+    if not items:
+        result_path.write_text(json.dumps({"status": "error", "error": "URLS vacio"}, indent=2))
+        log("ERROR: URLS vacio")
+        return 1
+
+    # un capitulo (lista de imagenes) vs varios capitulos (varias paginas)
+    solo_paginas = [u for u in items if not IMG_EXT.search(u.split("?")[0])]
+    if len(items) > 1 and len(solo_paginas) == len(items):
+        chapters = [([u], auto_title(u, i, len(items), base)) for i, u in enumerate(items, 1)]
+        log(f"modo lote: {len(chapters)} capitulos")
+    elif len(items) == 1 and solo_paginas:
+        chapters = [([items[0]], base or auto_title(items[0]))]
+    else:
+        chapters = [(items, base or "chapter")]
+
+    results = []
+    for urls, title in chapters:
+        try:
+            results.append(process_chapter(urls, title, expiry, include_zip, out_dir))
+        except Exception as exc:  # noqa: BLE001
+            log(f"ERROR en {title}: {type(exc).__name__}: {exc}")
+            results.append({"status": "error", "title": title,
+                            "error": f"{type(exc).__name__}: {exc}"})
+
+    ok = sum(1 for r in results if r.get("status") == "ok")
+    payload: dict = {"status": "ok" if ok == len(results) else ("partial" if ok else "error")}
+    if len(results) == 1:
+        payload.update(results[0])
+    else:
+        payload["chapters"] = results
+        payload["ok"] = ok
+        payload["total"] = len(results)
+    payload["engine_total_s"] = round(time.time() - T0, 1)
+    result_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+
+    print("\n=== RESULTADO ===")
+    for r in results:
+        if r.get("status") == "ok":
+            print(f"OK  {r['title']}  {r['pages']}p  {r['width']}x{r['height']}  "
+                  f"{r['mb']} MB  -> {r['downloads']['primary']}")
+        else:
+            print(f"XX  {r['title']}  -> {r.get('error')}")
+    print(f"\ntiempo total del motor: {payload['engine_total_s']} s")
+    return 0 if ok == len(results) else 1
 
 
 if __name__ == "__main__":

@@ -45,14 +45,14 @@ def main() -> None:
     items = [u.strip() for u in re.split(r"[\s,]+", urls) if u.strip()]
 
     title = str(data.get("title") or "").strip()
-    if not title:
+    if not title and len(items) == 1:
         src = items[0] if items else "chapter"
         m = re.search(r"/(?:series|manga|comic|manhwa)/([^/?#]+)(?:/(chapter[^/?#]*))?", src)
         title = f"{m.group(1)}__{m.group(2) or 'all'}" if m else "chapter"
-    title = re.sub(r"[^A-Za-z0-9._-]+", "_", title).strip("_")[:120] or "chapter"
+    title = re.sub(r"[^A-Za-z0-9._-]+", "_", title).strip("_")[:120]
 
     mode = "images"
-    if len(items) == 1 and not IMG.search(items[0].split("?")[0]):
+    if any(not IMG.search(u.split("?")[0]) for u in items):
         mode = "page"
 
     out = {
