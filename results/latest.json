@@ -1,5 +1,5 @@
 {
-  "status": "upload_failed",
+  "status": "ok",
   "title": "DemonKing_Ch01",
   "source": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0001_01_1778959766624-130105.webp",
   "pages": 18,
@@ -13,17 +13,23 @@
   "missing_pages": [],
   "excluded_non_pages": [],
   "downloads": {
-    "primary": null,
-    "mirrors": [],
-    "hosts": {}
+    "primary": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-demonking_ch01/DemonKing_Ch01_FULL.png",
+    "mirrors": [
+      "https://gofile.io/d/NwRF0K0v"
+    ],
+    "hosts": {
+      "github:DemonKing_Ch01_FULL.png": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-demonking_ch01/DemonKing_Ch01_FULL.png",
+      "github:DemonKing_Ch01_pages.zip": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-demonking_ch01/DemonKing_Ch01_pages.zip",
+      "gofile": "https://gofile.io/d/NwRF0K0v"
+    }
   },
-  "zip_originals": null,
+  "zip_originals": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-demonking_ch01/DemonKing_Ch01_pages.zip",
   "timing": {
-    "extract_s": 7.6,
+    "extract_s": 7.7,
     "download_s": 1.7,
-    "stitch_s": 38.6,
-    "upload_s": 35.1,
-    "total_s": 83.0
+    "stitch_s": 35.3,
+    "upload_s": 12.0,
+    "total_s": 56.6
   },
   "pages_detail": [
     {
@@ -189,5 +195,5 @@
       "sha256": "9644382705cca7c1"
     }
   ],
-  "tag": "req-4erzbvs1sa"
+  "tag": "req-fkt3vrxomd"
 }
