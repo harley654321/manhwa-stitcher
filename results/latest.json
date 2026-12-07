@@ -1,199 +1,662 @@
 {
   "status": "ok",
-  "title": "DemonKing_Ch01",
-  "source": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0001_01_1778959766624-130105.webp",
-  "pages": 18,
-  "width": 800,
-  "height": 248993,
-  "bytes": 144864769,
-  "mb": 138.2,
-  "format": "png",
-  "lossless": true,
-  "page_numbers_complete": true,
-  "missing_pages": [],
-  "excluded_non_pages": [],
-  "downloads": {
-    "primary": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-demonking_ch01/DemonKing_Ch01_FULL.png",
-    "mirrors": [
-      "https://gofile.io/d/NwRF0K0v"
-    ],
-    "hosts": {
-      "github:DemonKing_Ch01_FULL.png": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-demonking_ch01/DemonKing_Ch01_FULL.png",
-      "github:DemonKing_Ch01_pages.zip": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-demonking_ch01/DemonKing_Ch01_pages.zip",
-      "gofile": "https://gofile.io/d/NwRF0K0v"
-    }
-  },
-  "zip_originals": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-demonking_ch01/DemonKing_Ch01_pages.zip",
-  "timing": {
-    "extract_s": 7.7,
-    "download_s": 1.7,
-    "stitch_s": 35.3,
-    "upload_s": 12.0,
-    "total_s": 56.6
-  },
-  "pages_detail": [
+  "chapters": [
     {
-      "page": 1,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0001_01_1778959766624-130105.webp",
-      "format": "webp",
+      "status": "ok",
+      "title": "i-became-the-master-of-the-weakest-demon-king__chapter-1",
+      "source": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0001_01_1778959766624-130105.webp",
+      "pages": 18,
       "width": 800,
-      "height": 14215,
-      "bytes": 2210628,
-      "sha256": "14f8b6b7e6b78a2f"
+      "height": 248993,
+      "bytes": 144864769,
+      "mb": 138.2,
+      "format": "png",
+      "lossless": true,
+      "page_numbers_complete": true,
+      "missing_pages": [],
+      "excluded_non_pages": [],
+      "downloads": {
+        "primary": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-i-became-the-master-of-the-weakest-demon-king__chapter-1/i-became-the-master-of-the-weakest-demon-king__chapter-1_FULL.png",
+        "mirrors": [
+          "https://gofile.io/d/lGD6mJU8"
+        ],
+        "hosts": {
+          "github:i-became-the-master-of-the-weakest-demon-king__chapter-1_FULL.png": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-i-became-the-master-of-the-weakest-demon-king__chapter-1/i-became-the-master-of-the-weakest-demon-king__chapter-1_FULL.png",
+          "gofile": "https://gofile.io/d/lGD6mJU8"
+        }
+      },
+      "zip_originals": null,
+      "timing": {
+        "extract_s": 8.2,
+        "download_s": 1.8,
+        "stitch_s": 23.4,
+        "total_s": 45.2
+      },
+      "pages_detail": [
+        {
+          "page": 1,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0001_01_1778959766624-130105.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 14215,
+          "bytes": 2210628,
+          "sha256": "14f8b6b7e6b78a2f"
+        },
+        {
+          "page": 2,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0002_02_1778959766627-590382.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 14605,
+          "bytes": 2347564,
+          "sha256": "907a9e8d2f6cb205"
+        },
+        {
+          "page": 3,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0003_03_1778959766627-341106.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 14795,
+          "bytes": 2270466,
+          "sha256": "a7e678d1ab8e2b60"
+        },
+        {
+          "page": 4,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0004_04_1778959766627-481334.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 14425,
+          "bytes": 2260526,
+          "sha256": "5fbfecbf33395338"
+        },
+        {
+          "page": 5,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0005_05_1778959766627-583024.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 15000,
+          "bytes": 2456830,
+          "sha256": "ade22a8fd5cc8c1d"
+        },
+        {
+          "page": 6,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0006_06_1778959766627-921326.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 13300,
+          "bytes": 2239448,
+          "sha256": "4ea7bdcb5ef2f97d"
+        },
+        {
+          "page": 7,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0007_07_1778959766627-735657.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 14280,
+          "bytes": 2173420,
+          "sha256": "d5f7f507e973dbbb"
+        },
+        {
+          "page": 8,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0008_08_1778959766627-656117.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 14595,
+          "bytes": 2690564,
+          "sha256": "84d74ef4514774ad"
+        },
+        {
+          "page": 9,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0009_09_1778959766627-64022.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 15000,
+          "bytes": 2366532,
+          "sha256": "d8c19db82031c190"
+        },
+        {
+          "page": 10,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0010_10_1778959766629-982211.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 14775,
+          "bytes": 2459816,
+          "sha256": "9b900f97edd12ebc"
+        },
+        {
+          "page": 11,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0011_11_1778959766630-687165.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 14730,
+          "bytes": 3109408,
+          "sha256": "8c3724c3858dcd27"
+        },
+        {
+          "page": 12,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0012_12_1778959766632-734844.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 14295,
+          "bytes": 1968352,
+          "sha256": "96c6e7997d3b63e2"
+        },
+        {
+          "page": 13,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0013_13_1778959766636-948945.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 14960,
+          "bytes": 2332318,
+          "sha256": "9dff7bd3c432d499"
+        },
+        {
+          "page": 14,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0014_14_1778959766647-939572.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 13970,
+          "bytes": 2202318,
+          "sha256": "4e78555d8933812e"
+        },
+        {
+          "page": 15,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0015_15_1778959766647-957700.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 14425,
+          "bytes": 2544986,
+          "sha256": "0e3bfc897ef817ed"
+        },
+        {
+          "page": 16,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0016_16_1778959766647-522610.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 14375,
+          "bytes": 2527422,
+          "sha256": "6f4bf6449c154f53"
+        },
+        {
+          "page": 17,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0017_17_1778959766647-116462.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 13110,
+          "bytes": 1922180,
+          "sha256": "691893ae7d9dc874"
+        },
+        {
+          "page": 18,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0018_18_1778959766647-265768.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 4138,
+          "bytes": 737234,
+          "sha256": "9644382705cca7c1"
+        }
+      ]
     },
     {
-      "page": 2,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0002_02_1778959766627-590382.webp",
-      "format": "webp",
+      "status": "ok",
+      "title": "i-became-the-master-of-the-weakest-demon-king__chapter-2",
+      "source": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0001_01_1778948426214-565720.webp",
+      "pages": 47,
       "width": 800,
-      "height": 14605,
-      "bytes": 2347564,
-      "sha256": "907a9e8d2f6cb205"
-    },
-    {
-      "page": 3,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0003_03_1778959766627-341106.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 14795,
-      "bytes": 2270466,
-      "sha256": "a7e678d1ab8e2b60"
-    },
-    {
-      "page": 4,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0004_04_1778959766627-481334.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 14425,
-      "bytes": 2260526,
-      "sha256": "5fbfecbf33395338"
-    },
-    {
-      "page": 5,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0005_05_1778959766627-583024.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 15000,
-      "bytes": 2456830,
-      "sha256": "ade22a8fd5cc8c1d"
-    },
-    {
-      "page": 6,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0006_06_1778959766627-921326.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 13300,
-      "bytes": 2239448,
-      "sha256": "4ea7bdcb5ef2f97d"
-    },
-    {
-      "page": 7,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0007_07_1778959766627-735657.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 14280,
-      "bytes": 2173420,
-      "sha256": "d5f7f507e973dbbb"
-    },
-    {
-      "page": 8,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0008_08_1778959766627-656117.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 14595,
-      "bytes": 2690564,
-      "sha256": "84d74ef4514774ad"
-    },
-    {
-      "page": 9,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0009_09_1778959766627-64022.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 15000,
-      "bytes": 2366532,
-      "sha256": "d8c19db82031c190"
-    },
-    {
-      "page": 10,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0010_10_1778959766629-982211.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 14775,
-      "bytes": 2459816,
-      "sha256": "9b900f97edd12ebc"
-    },
-    {
-      "page": 11,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0011_11_1778959766630-687165.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 14730,
-      "bytes": 3109408,
-      "sha256": "8c3724c3858dcd27"
-    },
-    {
-      "page": 12,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0012_12_1778959766632-734844.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 14295,
-      "bytes": 1968352,
-      "sha256": "96c6e7997d3b63e2"
-    },
-    {
-      "page": 13,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0013_13_1778959766636-948945.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 14960,
-      "bytes": 2332318,
-      "sha256": "9dff7bd3c432d499"
-    },
-    {
-      "page": 14,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0014_14_1778959766647-939572.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 13970,
-      "bytes": 2202318,
-      "sha256": "4e78555d8933812e"
-    },
-    {
-      "page": 15,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0015_15_1778959766647-957700.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 14425,
-      "bytes": 2544986,
-      "sha256": "0e3bfc897ef817ed"
-    },
-    {
-      "page": 16,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0016_16_1778959766647-522610.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 14375,
-      "bytes": 2527422,
-      "sha256": "6f4bf6449c154f53"
-    },
-    {
-      "page": 17,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0017_17_1778959766647-116462.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 13110,
-      "bytes": 1922180,
-      "sha256": "691893ae7d9dc874"
-    },
-    {
-      "page": 18,
-      "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0018_18_1778959766647-265768.webp",
-      "format": "webp",
-      "width": 800,
-      "height": 4138,
-      "bytes": 737234,
-      "sha256": "9644382705cca7c1"
+      "height": 222858,
+      "bytes": 118705472,
+      "mb": 113.2,
+      "format": "png",
+      "lossless": true,
+      "page_numbers_complete": true,
+      "missing_pages": [],
+      "excluded_non_pages": [],
+      "downloads": {
+        "primary": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-i-became-the-master-of-the-weakest-demon-king__chapter-2/i-became-the-master-of-the-weakest-demon-king__chapter-2_FULL.png",
+        "mirrors": [
+          "https://gofile.io/d/krhD2rSB"
+        ],
+        "hosts": {
+          "github:i-became-the-master-of-the-weakest-demon-king__chapter-2_FULL.png": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-i-became-the-master-of-the-weakest-demon-king__chapter-2/i-became-the-master-of-the-weakest-demon-king__chapter-2_FULL.png",
+          "gofile": "https://gofile.io/d/krhD2rSB"
+        }
+      },
+      "zip_originals": null,
+      "timing": {
+        "extract_s": 6.9,
+        "download_s": 1.4,
+        "stitch_s": 15.8,
+        "total_s": 35.4
+      },
+      "pages_detail": [
+        {
+          "page": 1,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0001_01_1778948426214-565720.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 653604,
+          "sha256": "37af55192bf51024"
+        },
+        {
+          "page": 2,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0002_01_1778948426215-904981.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 364102,
+          "sha256": "3ad7343513daddcd"
+        },
+        {
+          "page": 3,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0003_01_1778948426215-778361.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 4455,
+          "bytes": 365376,
+          "sha256": "6af44f46119db139"
+        },
+        {
+          "page": 4,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0004_02_1778948426215-852753.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 544136,
+          "sha256": "c70d0506c564fae4"
+        },
+        {
+          "page": 5,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0005_02_1778948426215-662385.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 476690,
+          "sha256": "3763e32568471e36"
+        },
+        {
+          "page": 6,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0006_02_1778948426215-300658.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 364368,
+          "sha256": "e14e2c90236507de"
+        },
+        {
+          "page": 7,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0007_03_1778948426215-767942.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 241460,
+          "sha256": "3eb0df21206afd47"
+        },
+        {
+          "page": 8,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0008_03_1778948426215-956343.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 370084,
+          "sha256": "eb0197ba73d3675c"
+        },
+        {
+          "page": 9,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0009_03_1778948427786-748130.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 2920,
+          "bytes": 391672,
+          "sha256": "fb7837d9f1153445"
+        },
+        {
+          "page": 10,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0010_04_1778948427786-346731.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 492678,
+          "sha256": "25d5618bc3359cb9"
+        },
+        {
+          "page": 11,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0011_04_1778948428103-121941.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 483482,
+          "sha256": "2753bf4548c827b7"
+        },
+        {
+          "page": 12,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0012_04_1778948428580-139020.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 4375,
+          "bytes": 268978,
+          "sha256": "5a8aa81e638c20ee"
+        },
+        {
+          "page": 13,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0013_05_1778948428815-878987.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 430912,
+          "sha256": "8d32b0e6515f261f"
+        },
+        {
+          "page": 14,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0014_05_1778948430157-441359.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 331330,
+          "sha256": "4bb50fd04a049d7e"
+        },
+        {
+          "page": 15,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0015_05_1778948430237-727539.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 4490,
+          "bytes": 316298,
+          "sha256": "bb405f6b39db7886"
+        },
+        {
+          "page": 16,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0016_06_1778948430392-366955.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 380970,
+          "sha256": "570728fc0cc17552"
+        },
+        {
+          "page": 17,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0017_06_1778948430643-78399.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 346728,
+          "sha256": "5d895fddbc626515"
+        },
+        {
+          "page": 18,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0018_06_1778948430895-409677.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 3535,
+          "bytes": 390360,
+          "sha256": "faeea219f4af3b78"
+        },
+        {
+          "page": 19,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0019_07_1778948430896-747531.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 638312,
+          "sha256": "ef52eeb9f3606288"
+        },
+        {
+          "page": 20,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0020_07_1778948430897-331352.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 378636,
+          "sha256": "c989a9e8bc6a73af"
+        },
+        {
+          "page": 21,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0021_07_1778948431183-49411.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 342414,
+          "sha256": "4ff50a32d061c8e6"
+        },
+        {
+          "page": 22,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0022_08_1778948431748-405812.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 445500,
+          "sha256": "26c0bc952d3f5565"
+        },
+        {
+          "page": 23,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0023_08_1778948431749-341759.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 565882,
+          "sha256": "4f5b21535b6d5f0d"
+        },
+        {
+          "page": 24,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0024_08_1778948432160-58487.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 4430,
+          "bytes": 403970,
+          "sha256": "fed2a2a35a687b29"
+        },
+        {
+          "page": 25,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0025_09_1778948432364-129302.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 467956,
+          "sha256": "c5957b2fe656e963"
+        },
+        {
+          "page": 26,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0026_09_1778948433463-829017.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 475822,
+          "sha256": "3cf078483397aaf8"
+        },
+        {
+          "page": 27,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0027_09_1778948433935-204747.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 4695,
+          "bytes": 409908,
+          "sha256": "24e0c5d9baa747cc"
+        },
+        {
+          "page": 28,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0028_10_1778948433935-630935.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 352234,
+          "sha256": "af6c900437eee67c"
+        },
+        {
+          "page": 29,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0029_10_1778948434255-12130.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 537438,
+          "sha256": "c09949b180f99f43"
+        },
+        {
+          "page": 30,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0030_10_1778948434379-743411.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 4190,
+          "bytes": 338168,
+          "sha256": "e1e5a98408dfd181"
+        },
+        {
+          "page": 31,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0031_11_1778948434599-241977.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 535264,
+          "sha256": "e9ba5ff76fc12b2e"
+        },
+        {
+          "page": 32,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0032_11_1778948434963-637316.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 332974,
+          "sha256": "72a706194d38a4c3"
+        },
+        {
+          "page": 33,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0033_11_1778948435098-215002.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 3985,
+          "bytes": 232510,
+          "sha256": "cc5fea26070f81b7"
+        },
+        {
+          "page": 34,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0034_12_1778948436261-681032.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 590198,
+          "sha256": "d83a6e798a4576f6"
+        },
+        {
+          "page": 35,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0035_12_1778948436261-193377.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 636836,
+          "sha256": "43f362d966d62781"
+        },
+        {
+          "page": 36,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0036_12_1778948436523-816855.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 4800,
+          "bytes": 319446,
+          "sha256": "bece30df192c3c1b"
+        },
+        {
+          "page": 37,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0037_13_1778948436603-299805.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 448100,
+          "sha256": "76cd7d1f4dde81a3"
+        },
+        {
+          "page": 38,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0038_13_1778948436604-344618.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 425628,
+          "sha256": "0831a11170416be2"
+        },
+        {
+          "page": 39,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0039_13_1778948436674-38967.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 2565,
+          "bytes": 339986,
+          "sha256": "1464b94c36b32ce2"
+        },
+        {
+          "page": 40,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0040_14_1778948438137-496440.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 562248,
+          "sha256": "c2f98a3af8b2f97b"
+        },
+        {
+          "page": 41,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0041_14_1778948438513-431405.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 549916,
+          "sha256": "6e1b8b1aaaf0d94e"
+        },
+        {
+          "page": 42,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0042_14_1778948438697-671063.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 440618,
+          "sha256": "897953963e528277"
+        },
+        {
+          "page": 43,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0043_15_1778948438921-96778.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 433986,
+          "sha256": "feb2d52fdf6278c7"
+        },
+        {
+          "page": 44,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0044_15_1778948439060-326204.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 523164,
+          "sha256": "8cca4d227399126a"
+        },
+        {
+          "page": 45,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0045_15_1778948440284-617465.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 3925,
+          "bytes": 337856,
+          "sha256": "0e472de3c2b1f883"
+        },
+        {
+          "page": 46,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0046_16_1778948440305-938732.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 5000,
+          "bytes": 442494,
+          "sha256": "d051d7ce8f92cd66"
+        },
+        {
+          "page": 47,
+          "url": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/b3f8e09e-d51f-400f-8584-1555d07dddd2/page-0047_16_1778948440666-379591.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 4493,
+          "bytes": 418870,
+          "sha256": "f7e386d6e30ce063"
+        }
+      ]
     }
   ],
-  "tag": "req-fkt3vrxomd"
+  "ok": 2,
+  "total": 2,
+  "engine_total_s": 80.6,
+  "tag": "req-8ddmtn3hle"
 }
