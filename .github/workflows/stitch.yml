@@ -63,20 +63,15 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
       - name: Normalizar entrada
         id: prepare
         env:
           INPUT_JSON: ${{ toJSON(github.event.inputs) }}
           PAYLOAD_JSON: ${{ toJSON(github.event.client_payload) }}
-        run: python scripts/prepare_input.py >> "$GITHUB_OUTPUT"
+        run: python3 scripts/prepare_input.py >> "$GITHUB_OUTPUT"
 
       - name: Dependencias base
-        run: pip install --no-cache-dir --quiet pillow requests
+        run: python3 -m pip install --no-cache-dir --quiet pillow requests
 
       - name: Cache de Chromium
         if: steps.prepare.outputs.mode == 'page'
@@ -89,17 +84,17 @@ jobs:
         if: steps.prepare.outputs.mode == 'page'
         run: |
           pip install --no-cache-dir --quiet playwright
-          python -m playwright install --with-deps chromium
+          python3 -m playwright install --with-deps chromium
 
       - name: Motor
         env:
           OUT_DIR: out
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/stitch.py
+        run: python3 scripts/stitch.py
 
       - name: Resumen
         if: always()
-        run: python scripts/summary.py >> "$GITHUB_STEP_SUMMARY"
+        run: python3 scripts/summary.py >> "$GITHUB_STEP_SUMMARY"
 
       - name: Guardar resultado en el repo
         if: always()
