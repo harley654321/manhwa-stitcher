@@ -31,7 +31,7 @@ def load_json_env(name: str) -> dict:
 
 def main() -> None:
     data = {**load_json_env("PAYLOAD_JSON"), **load_json_env("INPUT_JSON")}
-    for key, env in (("urls", "URLS"), ("title", "TITLE"), ("kind", "KIND"),
+    for key, env in (("urls", "URLS"), ("title", "TITLE"), ("kind", "KIND"), ("host", "HOST"),
                      ("cookies", "COOKIES"), ("headers", "HEADERS"),
                      ("expiry", "EXPIRY")):
         if os.environ.get(env):

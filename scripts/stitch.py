@@ -233,6 +233,25 @@ def upload_0xl1r(path: Path) -> str | None:
     return None
 
 
+def upload_pomf(path: Path) -> str | None:
+    """pomf.lain.la: enlace CRUDO, acepta archivos grandes. Verificado."""
+    try:
+        with path.open("rb") as fh:
+            r = requests.post("https://pomf.lain.la/upload.php", headers=UPLOAD_HEADERS,
+                              files={"files[]": (path.name, fh, mime_of(path))},
+                              timeout=(30, 1800))
+        d = r.json()
+        archivos = d.get("files") or []
+        if d.get("success") and archivos:
+            enlace = archivos[0].get("url")
+            log(f"   pomf ok: {enlace}")
+            return enlace
+        log(f"   pomf respondio {r.status_code}: {str(d)[:100]}")
+    except Exception as exc:  # noqa: BLE001
+        log(f"   pomf fallo: {type(exc).__name__}: {str(exc)[:70]}")
+    return None
+
+
 def upload_github_release(path: Path, tag: str) -> str | None:
     """Asset de un Release: permanente, CDN rapido, hasta 2 GB. Primario."""
     token = os.environ.get("GITHUB_TOKEN")
@@ -275,10 +294,17 @@ def publish(path: Path, title: str, expiry: str) -> dict:
     """Enlace directo y respaldo permanente, subidos a la vez."""
     t = time.time()
     tag = "dl-" + re.sub(r"[^A-Za-z0-9._-]+", "-", title).lower()[:80]
+    forzado = (os.environ.get("HOST") or "auto").strip().lower()
+    directos = {"0xl1r": upload_0xl1r, "pomf": upload_pomf}
+    orden = ([directos[forzado]] if forzado in directos
+             else [upload_0xl1r, upload_pomf])
     with ThreadPoolExecutor(max_workers=2) as pool:
-        f_directo = pool.submit(upload_0xl1r, path)
         f_respaldo = pool.submit(upload_github_release, path, tag)
-        primario = f_directo.result()
+        primario = None
+        for subir in orden:
+            primario = subir(path)
+            if primario:
+                break
         respaldo = f_respaldo.result()
     if not primario:
         primario = respaldo or upload_litterbox(path, expiry) or upload_catbox(path)

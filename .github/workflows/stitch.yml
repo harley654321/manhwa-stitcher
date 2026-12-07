@@ -37,6 +37,12 @@ on:
         default: '72h'
         type: choice
         options: ['1h', '12h', '24h', '72h']
+      host:
+        description: 'auto | 0xl1r | pomf (alojador de enlace directo; auto prueba en orden)'
+        required: false
+        default: 'auto'
+        type: choice
+        options: ['auto', '0xl1r', 'pomf']
       tag:
         description: 'Identificador interno del pedido (lo pone el agente; no tocar)'
         required: false
@@ -89,6 +95,7 @@ jobs:
       - name: Motor
         env:
           OUT_DIR: out
+          HOST: ${{ github.event.inputs.host || 'auto' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/stitch.py
 
