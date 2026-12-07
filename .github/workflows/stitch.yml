@@ -1,0 +1,152 @@
+name: stitch
+
+# Entorno de descarga + union vertical de capitulos.
+# Se dispara por API (repository_dispatch / workflow_dispatch) o a mano desde la UI.
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'URL del capitulo, o URLs de imagenes (una por linea o separadas por coma)'
+        required: true
+        type: string
+      title:
+        description: 'Nombre base del archivo (vacio = automatico)'
+        required: false
+        default: ''
+        type: string
+      expiry:
+        description: 'Vida del enlace en litterbox'
+        required: false
+        default: '72h'
+        type: choice
+        options: ['1h', '12h', '24h', '72h']
+      include_zip:
+        description: 'Subir tambien el ZIP con las paginas originales'
+        required: false
+        default: '1'
+        type: choice
+        options: ['1', '0']
+      tag:
+        description: 'Identificador interno del pedido (lo pone el agente; no tocar)'
+        required: false
+        default: ''
+        type: string
+  repository_dispatch:
+    types: [stitch]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stitch-engine
+  cancel-in-progress: false
+
+jobs:
+  stitch:
+    name: Descargar y unir
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Normalizar entrada
+        id: prepare
+        env:
+          INPUT_JSON: ${{ toJSON(github.event.inputs) }}
+          PAYLOAD_JSON: ${{ toJSON(github.event.client_payload) }}
+        run: python scripts/prepare_input.py >> "$GITHUB_OUTPUT"
+
+      - name: Dependencias base
+        run: pip install --no-cache-dir --quiet pillow requests
+
+      - name: Cache de Chromium
+        if: steps.prepare.outputs.mode == 'page'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-131-v1
+
+      - name: Dependencias de navegador real
+        if: steps.prepare.outputs.mode == 'page'
+        run: |
+          pip install --no-cache-dir --quiet playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Motor
+        env:
+          OUT_DIR: out
+        run: python scripts/stitch.py
+
+      - name: Resumen
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os, pathlib
+          p = pathlib.Path("out/result.json")
+          print("## Resultado\n")
+          if not p.is_file():
+              print("Sin resultado: revisa el log del paso Motor.")
+          else:
+              r = json.loads(p.read_text())
+              if r.get("status") != "ok":
+                  print(f"**Fallo:** {r.get('error') or r.get('status')}")
+              else:
+                  d = r["downloads"]
+                  print(f"- Archivo: `{r['title']}_FULL.png`")
+                  print(f"- Paginas: **{r['pages']}**")
+                  print(f"- Medidas: **{r['width']} x {r['height']} px**")
+                  print(f"- Peso: **{r['mb']} MB** (PNG lossless)")
+                  print(f"- Enlace: {d['primary']}")
+                  for m in d.get("mirrors", []):
+                      print(f"- Espejo: {m}")
+                  if r.get("zip_originals"):
+                      print(f"- ZIP originales: {r['zip_originals']}")
+                  print(f"- Tiempo: {r['timing'].get('total_s')} s "
+                        f"(descarga {r['timing'].get('download_s')} s, "
+                        f"union {r['timing'].get('stitch_s')} s, "
+                        f"subida {r['timing'].get('upload_s')} s)")
+          PY
+
+      - name: Guardar resultado en el repo
+        if: always()
+        run: |
+          mkdir -p results
+          if [ -f out/result.json ]; then
+            python - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path("out/result.json")
+          if p.is_file():
+              r = json.loads(p.read_text())
+              tag = os.environ.get("TAG", "")
+              if tag:
+                  r["tag"] = tag
+              txt = json.dumps(r, indent=2, ensure_ascii=False)
+              p.write_text(txt)
+              pathlib.Path(f"results/{os.environ['GITHUB_RUN_ID']}.json").write_text(txt)
+              pathlib.Path("results/latest.json").write_text(txt)
+          PY
+          fi
+          git config user.name "stitch-bot"
+          git config user.email "stitch-bot@users.noreply.github.com"
+          git add results
+          git commit -m "resultado run ${GITHUB_RUN_ID}" || echo "sin cambios que guardar"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push || echo "push no necesario"
+        env:
+          TAG: ${{ github.event.inputs.tag || github.event.client_payload.tag }}
+
+      - name: Artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ github.run_id }}
+          path: out/result.json
+          if-no-files-found: ignore
+          retention-days: 30
