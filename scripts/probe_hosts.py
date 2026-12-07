@@ -119,25 +119,11 @@ def envs(blob: bytes):
             f"HTTP {r.status_code}: {txt[:90]}")
 
 
-def gofile(blob: bytes):
-    r = requests.get("https://api.gofile.io/servers", headers=H, timeout=30)
-    servers = (r.json().get("data") or {}).get("servers") or []
-    if not servers:
-        return None, "sin servidores"
-    r = requests.post(f"https://{servers[0]['name']}.gofile.io/contents/uploadfile", headers=H,
-                      files={"file": ("probe.png", blob, "image/png")}, timeout=(20, 120))
-    d = r.json()
-    if d.get("status") == "ok":
-        return d["data"].get("downloadPage"), "ok"
-    return None, str(d)[:90]
-
-
 def main() -> None:
     blob = muestra()
     pruebas = [("litterbox", litterbox), ("catbox", catbox), ("pixeldrain", pixeldrain),
                ("temp.sh", tempsh), ("tmpfiles", tmpfiles), ("uguu.se", uguu),
-               ("bashupload", bashupload), ("0x0.st", x0), ("envs.sh", envs),
-               ("gofile", gofile)]
+               ("bashupload", bashupload), ("0x0.st", x0), ("envs.sh", envs)]
     filas = [probar(n, lambda f=f: f(blob)) for n, f in pruebas]
     print(f"{'HOST':<14}{'OK':<5}{'s':<7}DETALLE")
     for f in filas:

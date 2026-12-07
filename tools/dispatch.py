@@ -102,8 +102,8 @@ def main() -> int:
     ap.add_argument("--headers", default="")
     ap.add_argument("--repo", default=os.environ.get("STITCH_REPO", DEFAULT_REPO))
     ap.add_argument("--expiry", default="72h", choices=["1h", "12h", "24h", "72h"])
-    ap.add_argument("--no-litterbox", action="store_true",
-                    help="no re-subir a litterbox; entregar el enlace del Release")
+    ap.add_argument("--litterbox", action="store_true",
+                    help="re-subir tambien a litterbox desde esta IP y entregar ese enlace")
     ap.add_argument("--no-wait", action="store_true")
     ap.add_argument("--timeout", type=int, default=3600)
     args = ap.parse_args()
@@ -143,14 +143,14 @@ def main() -> int:
                     print(f"\nXX  {c.get('title')}  -> {c.get('error') or c.get('status')}")
                     continue
                 enlace = c.get("link")
-                if not args.no_litterbox and enlace:
+                if args.litterbox and enlace:
                     lb = a_litterbox(enlace, args.expiry)
                     if lb:
                         enlace = lb
                 print(f"\nOK  {c['title']}  {c['pages']}p  {c['width']}x{c['height']}  "
                       f"{c['mb']} MB\nENLACE: {enlace}")
                 if c.get("mirror") and c["mirror"] != enlace:
-                    print(f"espejo: {c['mirror']}")
+                    print(f"respaldo permanente: {c['mirror']}")
                 if c.get("page_numbers_complete") is False:
                     print(f"AVISO: faltan paginas {c.get('missing_pages')}")
             if "chapters" in res:

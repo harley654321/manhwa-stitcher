@@ -214,24 +214,21 @@ def upload_litterbox(path: Path, expiry: str) -> str | None:
                       {"reqtype": "fileupload", "time": expiry}, path, 1800)
 
 
-def upload_gofile(path: Path) -> str | None:
-    """gofile.io: funciona desde Actions (verificado)."""
+def upload_0xl1r(path: Path) -> str | None:
+    """0xl1r.cfd: enlace CRUDO (bytes del archivo, no una pagina). Verificado."""
     try:
-        r = requests.get("https://api.gofile.io/servers", headers=UPLOAD_HEADERS, timeout=30)
-        servers = (r.json().get("data") or {}).get("servers") or []
-        if not servers:
-            return None
         with path.open("rb") as fh:
-            r = requests.post(f"https://{servers[0]['name']}.gofile.io/contents/uploadfile",
-                              headers=UPLOAD_HEADERS,
+            r = requests.post("https://0xl1r.cfd/upload", headers=UPLOAD_HEADERS,
                               files={"file": (path.name, fh, mime_of(path))},
                               timeout=(30, 1800))
         d = r.json()
-        if d.get("status") == "ok":
-            return d["data"].get("downloadPage")
-        log(f"   gofile respondio: {str(d)[:100]}")
+        enlace = d.get("link")
+        if r.status_code == 200 and isinstance(enlace, str) and enlace.startswith("http"):
+            log(f"   0xl1r ok: {enlace}")
+            return enlace
+        log(f"   0xl1r respondio {r.status_code}: {str(d)[:100]}")
     except Exception as exc:  # noqa: BLE001
-        log(f"   gofile fallo: {type(exc).__name__}: {str(exc)[:70]}")
+        log(f"   0xl1r fallo: {type(exc).__name__}: {str(exc)[:70]}")
     return None
 
 
@@ -274,17 +271,16 @@ def upload_github_release(path: Path, tag: str) -> str | None:
 
 
 def publish(path: Path, title: str, expiry: str) -> dict:
-    """Devuelve el enlace principal y, si se puede, un espejo."""
+    """Enlace directo primero; respaldo permanente despues."""
     t = time.time()
     tag = "dl-" + re.sub(r"[^A-Za-z0-9._-]+", "-", title).lower()[:80]
-    primario = upload_github_release(path, tag)
-    espejo = None
-    if primario:
-        espejo = upload_gofile(path)
-    else:
-        primario = upload_litterbox(path, expiry) or upload_catbox(path)
+    primario = upload_0xl1r(path)
+    respaldo = upload_github_release(path, tag)
+    if not primario:
+        primario = respaldo or upload_litterbox(path, expiry) or upload_catbox(path)
     TIMING["upload_s"] = round(time.time() - t, 1)
-    return {"primary": primario, "mirror": espejo if espejo != primario else None}
+    return {"primary": primario,
+            "mirror": respaldo if respaldo != primario else None}
 
 
 TIMING: dict[str, float] = {}
