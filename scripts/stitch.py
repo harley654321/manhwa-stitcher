@@ -24,6 +24,7 @@ import re
 import sys
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -174,7 +175,7 @@ def stitch(blobs: list[bytes], out_path: Path) -> dict:
         del page
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    canvas.save(out_path, format="PNG", compress_level=6)
+    canvas.save(out_path, format="PNG", compress_level=3)
     canvas.close()
     return {"width": width, "height": height, "mismatched_widths": distintos}
 
@@ -271,11 +272,14 @@ def upload_github_release(path: Path, tag: str) -> str | None:
 
 
 def publish(path: Path, title: str, expiry: str) -> dict:
-    """Enlace directo primero; respaldo permanente despues."""
+    """Enlace directo y respaldo permanente, subidos a la vez."""
     t = time.time()
     tag = "dl-" + re.sub(r"[^A-Za-z0-9._-]+", "-", title).lower()[:80]
-    primario = upload_0xl1r(path)
-    respaldo = upload_github_release(path, tag)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_directo = pool.submit(upload_0xl1r, path)
+        f_respaldo = pool.submit(upload_github_release, path, tag)
+        primario = f_directo.result()
+        respaldo = f_respaldo.result()
     if not primario:
         primario = respaldo or upload_litterbox(path, expiry) or upload_catbox(path)
     TIMING["upload_s"] = round(time.time() - t, 1)
