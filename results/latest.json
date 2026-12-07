@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "title": "Final_Ch01",
+  "title": "Pomf2_Ch01",
   "source": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0001_01_1778959766624-130105.webp",
   "pages": 18,
   "width": 800,
@@ -12,13 +12,13 @@
   "page_numbers_complete": true,
   "missing_pages": [],
   "excluded_non_pages": [],
-  "link": "https://0xl1r.cfd/cQyxH",
-  "mirror": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-final_ch01/Final_Ch01_FULL.png",
+  "link": "https://pomf2.lain.la/f/sy6q9mq2.png",
+  "mirror": "https://github.com/harley654321/manhwa-stitcher/releases/download/dl-pomf2_ch01/Pomf2_Ch01_FULL.png",
   "timing": {
     "extract_s": 0.0,
-    "download_s": 1.1,
-    "stitch_s": 18.0,
-    "total_s": 34.6
+    "download_s": 0.8,
+    "stitch_s": 14.6,
+    "total_s": 27.3
   },
   "pages_detail": [
     {
@@ -184,6 +184,6 @@
       "sha256": "9644382705cca7c1"
     }
   ],
-  "engine_total_s": 34.6,
-  "tag": "req-e5l7kl4mn9"
+  "engine_total_s": 27.3,
+  "tag": "req-pomf2"
 }
