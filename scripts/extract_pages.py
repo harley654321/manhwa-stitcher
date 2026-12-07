@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import re
+from urllib.parse import urlsplit
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -57,7 +58,16 @@ def _expected_total(text: str) -> int | None:
     return None
 
 
-async def _grab(url: str) -> tuple[list[str], int | None]:
+def _parse_cookies(raw: str) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for parte in (raw or "").split(";"):
+        if "=" in parte:
+            k, v = parte.split("=", 1)
+            out[k.strip()] = v.strip()
+    return out
+
+
+async def _grab(url: str, cookies: str = "", headers: dict | None = None) -> tuple[list[str], int | None]:
     from playwright.async_api import async_playwright  # noqa: PLC0415
 
     async with async_playwright() as p:
@@ -66,10 +76,17 @@ async def _grab(url: str) -> tuple[list[str], int | None]:
             args=["--no-sandbox", "--disable-dev-shm-usage",
                   "--disable-blink-features=AutomationControlled"],
         )
+        extra = {"Accept-Language": "es-PE,es;q=0.9,en;q=0.8"}
+        extra.update(headers or {})
         ctx = await browser.new_context(
             user_agent=UA, viewport={"width": 1280, "height": 1000}, locale="es-PE",
-            extra_http_headers={"Accept-Language": "es-PE,es;q=0.9,en;q=0.8"},
+            extra_http_headers=extra,
         )
+        galletas = _parse_cookies(cookies)
+        if galletas:                      # sitios que exigen sesion iniciada
+            host = urlsplit(url).hostname or ""
+            await ctx.add_cookies([{"name": k, "value": v, "domain": host, "path": "/"}
+                                   for k, v in galletas.items()])
         page = await ctx.new_page()
         net: list[str] = []
 
@@ -139,8 +156,8 @@ async def _grab(url: str) -> tuple[list[str], int | None]:
     return [], expected
 
 
-def extract(url: str) -> list[str]:
-    found, expected = asyncio.run(_grab(url))
+def extract(url: str, cookies: str = "", headers: dict | None = None) -> list[str]:
+    found, expected = asyncio.run(_grab(url, cookies, headers))
     if expected and len(found) != expected:
         print(f"AVISO: el lector dice {expected} paginas, se encontraron {len(found)}")
     return found

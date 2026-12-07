@@ -31,8 +31,9 @@ def load_json_env(name: str) -> dict:
 
 def main() -> None:
     data = {**load_json_env("PAYLOAD_JSON"), **load_json_env("INPUT_JSON")}
-    for key, env in (("urls", "URLS"), ("title", "TITLE"),
-                     ("expiry", "EXPIRY"), ("include_zip", "INCLUDE_ZIP")):
+    for key, env in (("urls", "URLS"), ("title", "TITLE"), ("kind", "KIND"),
+                     ("cookies", "COOKIES"), ("headers", "HEADERS"),
+                     ("expiry", "EXPIRY")):
         if os.environ.get(env):
             data[key] = os.environ[env]
 
@@ -55,16 +56,22 @@ def main() -> None:
     if any(not IMG.search(u.split("?")[0]) for u in items):
         mode = "page"
 
+    kind = str(data.get("kind") or "auto").strip().lower()
+    if kind not in ("auto", "chapter", "chapters", "images"):
+        kind = "auto"
     out = {
         "urls": items,
         "title": title,
+        "kind": kind,
+        "cookies": str(data.get("cookies") or "").strip(),
+        "headers": data.get("headers") or {},
         "expiry": str(data.get("expiry") or "72h"),
-        "include_zip": str(data.get("include_zip") or "1"),
     }
     with open("input.json", "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=2, ensure_ascii=False)
 
     print(f"mode={mode}")
+    print(f"kind={kind}")
     print(f"title={title}")
     print(f"count={len(items)}", flush=True)
 

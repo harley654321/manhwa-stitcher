@@ -1,32 +1,42 @@
 name: stitch
 
 # Entorno de descarga + union vertical de capitulos.
-# Se dispara por API (repository_dispatch / workflow_dispatch) o a mano desde la UI.
+# Disparo por API (workflow_dispatch / repository_dispatch) o a mano desde la UI.
 
 on:
   workflow_dispatch:
     inputs:
       urls:
-        description: 'URL del capitulo (o varias, una por linea, para lote). Tambien vale la lista de imagenes.'
+        description: 'URL de capitulo. Varias, una por linea, = lote (un enlace por capitulo)'
         required: true
         type: string
+      kind:
+        description: 'auto | chapter (1 capitulo) | chapters (lote) | images (lista de imagenes = 1 capitulo)'
+        required: false
+        default: 'auto'
+        type: choice
+        options: ['auto', 'chapter', 'chapters', 'images']
       title:
         description: 'Nombre base del archivo (vacio = automatico)'
         required: false
         default: ''
         type: string
+      cookies:
+        description: 'Cookies para sitios con sesion: "a=1; b=2" (opcional)'
+        required: false
+        default: ''
+        type: string
+      headers:
+        description: 'Cabeceras extra en JSON, ej {"Referer":"https://...","Authorization":"Bearer ..."}'
+        required: false
+        default: ''
+        type: string
       expiry:
-        description: 'Vida del enlace temporal (solo si se usa litterbox)'
+        description: 'Vida del enlace temporal (solo si el primario falla y se usa litterbox)'
         required: false
         default: '72h'
         type: choice
         options: ['1h', '12h', '24h', '72h']
-      include_zip:
-        description: 'Subir tambien el ZIP con las paginas originales'
-        required: false
-        default: '1'
-        type: choice
-        options: ['1', '0']
       tag:
         description: 'Identificador interno del pedido (lo pone el agente; no tocar)'
         required: false
@@ -50,6 +60,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
       - name: Python
         uses: actions/setup-python@v5
@@ -101,12 +113,3 @@ jobs:
           git commit -m "resultado run ${GITHUB_RUN_ID}" || echo "sin cambios que guardar"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
           git push || echo "push no necesario"
-
-      - name: Artefacto
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: result-${{ github.run_id }}
-          path: out/result.json
-          if-no-files-found: ignore
-          retention-days: 30

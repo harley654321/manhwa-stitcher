@@ -1,15 +1,25 @@
 #!/usr/bin/env python3
 """
-dispatch.py — dispara el entorno de GitHub Actions desde el agente y espera el enlace.
+dispatch.py — dispara el entorno de GitHub Actions y entrega EL enlace.
 
 Uso:
-  export GITHUB_TOKEN=ghp_...        # token con permisos repo + workflow
-  python3 tools/dispatch.py --url "https://vortexscans.org/series/<obra>/chapter-1"
-  python3 tools/dispatch.py --urls "https://.../page-0001.webp,https://.../page-0002.webp" --title Mi_Cap
-  python3 tools/dispatch.py --url "..." --no-wait      # solo dispara, no espera
+  export GITHUB_TOKEN=ghp_...        # scopes: repo, workflow
 
-Opciones: --repo, --expiry {1h,12h,24h,72h}, --no-zip, --timeout segundos
-Salida: imprime el enlace directo y el JSON completo del resultado.
+  # un capitulo (URL de la pagina; Actions extrae las imagenes)
+  python3 tools/dispatch.py --url "https://vortexscans.org/series/<obra>/chapter-1"
+
+  # varios capitulos en lote -> un enlace por capitulo, nunca una imagen con varios
+  python3 tools/dispatch.py --url "https://.../chapter-1" --url "https://.../chapter-2"
+  python3 tools/dispatch.py --file capitulos.txt
+
+  # el agente ya extrajo las URLs de las imagenes (camino mas rapido: sin navegador)
+  python3 tools/dispatch.py --images urls.txt --kind images --title Mi_Cap
+
+  # sitio con sesion o token
+  python3 tools/dispatch.py --url "https://sitio/leer/1" --cookies "cf=abc; sid=xyz" \
+      --headers '{"Referer":"https://sitio/"}'
+
+Opciones: --kind auto|chapter|chapters|images, --expiry, --no-litterbox, --no-wait, --timeout
 """
 from __future__ import annotations
 
@@ -17,8 +27,11 @@ import argparse
 import json
 import os
 import random
+import shutil
 import string
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -42,10 +55,6 @@ def api(method: str, path: str, token: str, body: dict | None = None):
         return json.loads(raw) if raw.strip() else {}
 
 
-def make_tag() -> str:
-    return "req-" + "".join(random.choices(string.ascii_lowercase + string.digits, k=10))
-
-
 def fetch_latest(repo: str) -> dict | None:
     url = f"https://raw.githubusercontent.com/{repo}/main/results/latest.json?t={int(time.time())}"
     try:
@@ -56,19 +65,47 @@ def fetch_latest(repo: str) -> dict | None:
         return None
 
 
+def a_litterbox(url: str, expiry: str) -> str | None:
+    """Re-sube el archivo a litterbox desde esta IP (Actions no puede: 412)."""
+    if not shutil.which("curl"):
+        return None
+    tmp = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
+    tmp.close()
+    try:
+        print("bajando el archivo para subirlo a litterbox", flush=True)
+        if subprocess.run(["curl", "-sL", "--max-time", "900", "-o", tmp.name, url]).returncode:
+            return None
+        r = subprocess.run(
+            ["curl", "-s", "--max-time", "1800", "-F", "reqtype=fileupload",
+             "-F", f"time={expiry}", "-F", f"fileToUpload=@{tmp.name}",
+             "https://litterbox.catbox.moe/resources/internals/api.php"],
+            capture_output=True, text=True)
+        txt = (r.stdout or "").strip()
+        return txt if txt.startswith("http") else None
+    finally:
+        try:
+            os.unlink(tmp.name)
+        except OSError:
+            pass
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--url", action="append",
-                     help="URL del capitulo. Repite --url para varios (lote)")
-    src.add_argument("--urls", help="URLs de imagenes separadas por coma o salto de linea")
+                     help="URL de capitulo. Repite --url para lote")
     src.add_argument("--file", help="Archivo con una URL de capitulo por linea")
+    src.add_argument("--images", help="Archivo con una URL de imagen por linea (1 capitulo)")
+    ap.add_argument("--kind", default="auto", choices=["auto", "chapter", "chapters", "images"])
     ap.add_argument("--title", default="")
+    ap.add_argument("--cookies", default="")
+    ap.add_argument("--headers", default="")
     ap.add_argument("--repo", default=os.environ.get("STITCH_REPO", DEFAULT_REPO))
     ap.add_argument("--expiry", default="72h", choices=["1h", "12h", "24h", "72h"])
-    ap.add_argument("--no-zip", action="store_true")
+    ap.add_argument("--no-litterbox", action="store_true",
+                    help="no re-subir a litterbox; entregar el enlace del Release")
     ap.add_argument("--no-wait", action="store_true")
-    ap.add_argument("--timeout", type=int, default=1800)
+    ap.add_argument("--timeout", type=int, default=3600)
     args = ap.parse_args()
 
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GITHUB_ACCESS_TOKEN")
@@ -76,49 +113,48 @@ def main() -> int:
         print("Falta GITHUB_TOKEN en el entorno", file=sys.stderr)
         return 2
 
-    tag = make_tag()
     if args.url:
         objetivo = "\n".join(args.url)
     elif args.file:
         objetivo = "\n".join(l.strip() for l in open(args.file) if l.strip())
     else:
-        objetivo = args.urls
-    inputs = {
-        "urls": objetivo,
-        "title": args.title,
-        "expiry": args.expiry,
-        "include_zip": "0" if args.no_zip else "1",
-        "tag": tag,
-    }
-    started = time.time()
+        objetivo = "\n".join(l.strip() for l in open(args.images) if l.strip())
+
+    tag = "req-" + "".join(random.choices(string.ascii_lowercase + string.digits, k=10))
+    inputs = {"urls": objetivo, "title": args.title, "kind": args.kind,
+              "cookies": args.cookies, "headers": args.headers,
+              "expiry": args.expiry, "tag": tag}
+    inicio = time.time()
     api("POST", f"/repos/{args.repo}/actions/workflows/{WORKFLOW}/dispatches",
         token, {"ref": "main", "inputs": inputs})
     print(f"disparado en {args.repo} · tag {tag}", flush=True)
-
     if args.no_wait:
         return 0
 
     print("esperando resultado", end="", flush=True)
-    while time.time() - started < args.timeout:
+    while time.time() - inicio < args.timeout:
         res = fetch_latest(args.repo)
         if res and res.get("tag") == tag:
-            print(f"\n\nLISTO en {time.time() - started:.0f}s")
+            print(f"\n\nlisto en {time.time() - inicio:.0f}s "
+                  f"(motor {res.get('engine_total_s')} s)")
             caps = res.get("chapters") or [res]
             for c in caps:
-                if c.get("status") == "ok":
-                    print(f"\nOK  {c['title']}  {c['pages']}p  {c['width']}x{c['height']}  {c['mb']} MB")
-                    print(f"    {c['downloads']['primary']}")
-                    for m in c["downloads"].get("mirrors", []):
-                        print(f"    espejo: {m}")
-                    if c.get("zip_originals"):
-                        print(f"    zip: {c['zip_originals']}")
-                else:
+                if c.get("status") != "ok":
                     print(f"\nXX  {c.get('title')}  -> {c.get('error') or c.get('status')}")
+                    continue
+                enlace = c.get("link")
+                if not args.no_litterbox and enlace:
+                    lb = a_litterbox(enlace, args.expiry)
+                    if lb:
+                        enlace = lb
+                print(f"\nOK  {c['title']}  {c['pages']}p  {c['width']}x{c['height']}  "
+                      f"{c['mb']} MB\nENLACE: {enlace}")
+                if c.get("mirror") and c["mirror"] != enlace:
+                    print(f"espejo: {c['mirror']}")
+                if c.get("page_numbers_complete") is False:
+                    print(f"AVISO: faltan paginas {c.get('missing_pages')}")
             if "chapters" in res:
-                print(f"\n{res.get('ok')}/{res.get('total')} correctos · "
-                      f"motor {res.get('engine_total_s')} s")
-            print("\nJSON completo:")
-            print(json.dumps(res, indent=2, ensure_ascii=False))
+                print(f"\n{res.get('ok')}/{res.get('total')} correctos")
             return 0 if res.get("status") == "ok" else 1
         time.sleep(5)
         print(".", end="", flush=True)
