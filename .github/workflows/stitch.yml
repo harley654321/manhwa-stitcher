@@ -82,6 +82,7 @@ jobs:
       - name: Motor
         env:
           OUT_DIR: out
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/stitch.py
 
       - name: Resumen
