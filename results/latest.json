@@ -2,13 +2,16 @@
   "status": "upload_failed",
   "title": "DemonKing_Ch01",
   "source": "https://storage.vortexscans.org/upload/series/i-became-the-master-of-the-weakest-demon-king/08067544-a670-4c74-94ec-1660250c0d30/page-0001_01_1778959766624-130105.webp",
-  "pages": 24,
+  "pages": 18,
   "width": 800,
-  "height": 249659,
-  "bytes": 161016495,
-  "mb": 153.6,
+  "height": 248993,
+  "bytes": 144864769,
+  "mb": 138.2,
   "format": "png",
   "lossless": true,
+  "page_numbers_complete": true,
+  "missing_pages": [],
+  "excluded_non_pages": [],
   "downloads": {
     "primary": null,
     "mirrors": [],
@@ -16,11 +19,11 @@
   },
   "zip_originals": null,
   "timing": {
-    "extract_s": 8.2,
-    "download_s": 1.9,
-    "stitch_s": 44.1,
-    "upload_s": 63.9,
-    "total_s": 124.8
+    "extract_s": 7.6,
+    "download_s": 1.7,
+    "stitch_s": 38.6,
+    "upload_s": 35.1,
+    "total_s": 83.0
   },
   "pages_detail": [
     {
@@ -184,61 +187,7 @@
       "height": 4138,
       "bytes": 737234,
       "sha256": "9644382705cca7c1"
-    },
-    {
-      "page": 19,
-      "url": "https://vortexscans.org/theme/emotes/webp/like.webp",
-      "format": "webp",
-      "width": 112,
-      "height": 112,
-      "bytes": 3454,
-      "sha256": "251fba62e29ecb32"
-    },
-    {
-      "page": 20,
-      "url": "https://vortexscans.org/theme/emotes/webp/love.webp",
-      "format": "webp",
-      "width": 112,
-      "height": 109,
-      "bytes": 3536,
-      "sha256": "e34bbd594edba34b"
-    },
-    {
-      "page": 21,
-      "url": "https://vortexscans.org/theme/emotes/webp/laugh.webp",
-      "format": "webp",
-      "width": 110,
-      "height": 112,
-      "bytes": 4080,
-      "sha256": "ed29d2cf7286d75f"
-    },
-    {
-      "page": 22,
-      "url": "https://vortexscans.org/theme/emotes/webp/wow.webp",
-      "format": "webp",
-      "width": 112,
-      "height": 109,
-      "bytes": 3948,
-      "sha256": "82293bb59d390305"
-    },
-    {
-      "page": 23,
-      "url": "https://vortexscans.org/theme/emotes/webp/cry.webp",
-      "format": "webp",
-      "width": 112,
-      "height": 112,
-      "bytes": 3922,
-      "sha256": "3abb17226dbe384d"
-    },
-    {
-      "page": 24,
-      "url": "https://vortexscans.org/theme/emotes/webp/angry.webp",
-      "format": "webp",
-      "width": 112,
-      "height": 112,
-      "bytes": 4064,
-      "sha256": "89663d31f22da7f4"
     }
   ],
-  "tag": "req-fwy5atzd7i"
+  "tag": "req-4erzbvs1sa"
 }
